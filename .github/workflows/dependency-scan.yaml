@@ -6,6 +6,9 @@ on:
 jobs:
     dependency-scan:
         runs-on: ubuntu-latest
+        defaults:
+          run:
+            working-directory: ${{ matrix.folders }}
         strategy:
           matrix:
             folders:  [backend,client]
