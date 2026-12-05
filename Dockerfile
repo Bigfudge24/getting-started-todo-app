@@ -59,7 +59,9 @@ RUN npm run build
 FROM base AS sqlite3-build
 COPY backend/package.json backend/package-lock.json ./
 COPY .npmrc .
-RUN npm ci && cd node_modules/sqlite3 && ../.bin/node-gyp rebuild
+RUN npm ci
+WORKDIR /usr/local/app/node_modules/sqlite3
+RUN ../.bin/node-gyp rebuild
 
 ###################################################
 # Stage: backend-base
