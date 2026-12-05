@@ -7,3 +7,5 @@ on:
 jobs:
   code-test:
     uses: ./.github/workflows/code-test.yaml
+  secret-scanning:
+    uses: ./.github/workflows/secret-scanning.yaml
