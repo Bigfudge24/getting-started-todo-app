@@ -6,6 +6,9 @@
 ###################################################
 FROM node:22 AS base
 WORKDIR /usr/local/app
+RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    rm -rf /var/lib/apt/lists/*
 
 ################## CLIENT STAGES ##################
 
