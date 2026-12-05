@@ -17,7 +17,7 @@ jobs:
               run: docker compose -f compose.yaml config --quiet
 
             - name: Lint Compose Best Practices
-              run: npx dclint .
+              run: npx --yes dclint@3.1.0 .
             
             - name: Login to Docker Hub
               uses: docker/login-action@v4
