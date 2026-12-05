@@ -1,0 +1,9 @@
+name: CI-CD Pipeline
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  code-test:
+    uses: ./.github/workflows/code-test.yaml
