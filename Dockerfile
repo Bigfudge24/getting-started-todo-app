@@ -105,8 +105,9 @@ FROM base AS final
 ENV NODE_ENV=production
 COPY --from=test /usr/local/app/package.json /usr/local/app/package-lock.json ./
 COPY .npmrc .
-RUN npm ci --production && \
-    npm cache clean --force
+RUN npm ci --omit=dev && \
+    npm cache clean --force && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=sqlite3-build /usr/local/app/node_modules/sqlite3/build \
     ./node_modules/sqlite3/build
 COPY backend/src ./src
