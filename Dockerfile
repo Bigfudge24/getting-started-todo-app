@@ -19,7 +19,7 @@ FROM base AS client-base
 COPY client/package.json client/package-lock.json ./
 COPY .npmrc .
 RUN npm ci
-COPY client/.eslintrc.cjs client/index.html client/vite.config.js ./
+COPY client/eslint.config.js client/index.html client/vite.config.js ./
 COPY client/public ./public
 COPY client/src ./src
 
@@ -61,7 +61,7 @@ COPY backend/package.json backend/package-lock.json ./
 COPY .npmrc .
 RUN npm ci
 WORKDIR /usr/local/app/node_modules/sqlite3
-RUN ../.bin/node-gyp rebuild
+RUN ../.bin/node-gyp rebuild --nodedir=/usr/local
 
 ###################################################
 # Stage: backend-base
