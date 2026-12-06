@@ -9,10 +9,14 @@ jobs:
             - name: Checkout
               uses: actions/checkout@v7.0.1
 
-            - name: Hadolint Action
-              uses: hadolint/hadolint-action@v3.5.0
-              with:
-                dockerfile: ./Dockerfile
+            - name: Hadolint
+              run: >-
+                docker run --rm
+                --volume "${GITHUB_WORKSPACE}:/workspace:ro"
+                --workdir /workspace
+                --entrypoint /bin/hadolint
+                ghcr.io/hadolint/hadolint:v2.15.1-debian@sha256:9a3944b7fddcb947d1ffd90829ac1a6e5c30479223358f249d8b96c7d0019e27
+                ./Dockerfile
             - name: Validate Docker Compose
               run: docker compose -f compose.yaml config --quiet
 
