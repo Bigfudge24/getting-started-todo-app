@@ -4,7 +4,7 @@ on:
     workflow_call: 
 jobs:
     docker-scan:
-        runs-on: ubuntu-latest
+        runs-on: self-hosted
         steps:
             - name: Checkout
               uses: actions/checkout@v7.0.1
