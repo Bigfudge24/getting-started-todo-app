@@ -1,0 +1,17 @@
+name: sonarqube-scan
+
+on: 
+    workflow_call: 
+
+jobs:
+    soanrqube-scan:
+        runs-on: self-hosted
+        steps:
+            - name: Code Checkout
+              uses: actions/checkout@v7.0.1
+              with:
+                fetch-depth: 0
+            - name: SonarQube Scan
+              uses: SonarSource/sonarqube-scan-action@<action version or sha1> 
+              env:
+                SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

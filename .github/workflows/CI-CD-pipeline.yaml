@@ -14,3 +14,5 @@ jobs:
   docker-scan:
     uses: ./.github/workflows/docker-scan.yaml
     secrets: inherit
+  sonarqube-scan:
+    uses: ./.github/workflows/soanrqube-scan.yaml
