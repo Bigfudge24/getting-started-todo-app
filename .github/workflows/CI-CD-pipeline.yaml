@@ -16,3 +16,4 @@ jobs:
     secrets: inherit
   sonarqube-scan:
     uses: ./.github/workflows/soanrqube-scan.yaml
+    secrets: inherit
